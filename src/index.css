@@ -1,35 +1,42 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-:root {
-  --primary-color: #050b20;
-  --secondary-color: #00c7c0;
-  --tertiary-color: #ebeeff;
-  --gradient-color: linear-gradient(180deg, rgba(7, 15, 43, 0) 0%, #00c7c0 350%);
-  --gradient-color1: linear-gradient(180deg, rgba(0, 199, 192, 0) 0%, #006763 120%);
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #050b20;
+  --color-secondary: #00c6c1;
+  --color-tertiary: #ebeeff;
+
+  --shadow-3xl: 0px 0px 30px 2px #00c7c0, 0px 1px 10px 1px #00c7c0;
 }
 
-@layer utilities {
-  .bg-ligh {
-    background: var(--gradient-color1);
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
+}
+
+@utility bg-ligh {
+  background: var(--gradient-color1);
 }
 
 /*  Start Navbar-Hover  */
-@layer components {
-  .link-hover {
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
-    transition: all ease-in-out 0.3s;
-    -webkit-transition: all ease-in-out 0.3s;
-    -moz-transition: all ease-in-out 0.3s;
-    -ms-transition: all ease-in-out 0.3s;
-    -o-transition: all ease-in-out 0.3s;
-  }
 
-  .link-hover::after {
+@utility link-hover {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  transition: all ease-in-out 0.3s;
+  -webkit-transition: all ease-in-out 0.3s;
+  -moz-transition: all ease-in-out 0.3s;
+  -ms-transition: all ease-in-out 0.3s;
+  -o-transition: all ease-in-out 0.3s;
+
+  &::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -37,33 +44,32 @@
     width: 0;
     height: 2px;
     background-color: var(--secondary-color);
-    transition: width .5s ease;
-    -webkit-transition: width .5s ease;
-    -moz-transition: width .5s ease;
-    -ms-transition: width .5s ease;
-    -o-transition: width .5s ease;
+    transition: width 0.5s ease;
+    -webkit-transition: width 0.5s ease;
+    -moz-transition: width 0.5s ease;
+    -ms-transition: width 0.5s ease;
+    -o-transition: width 0.5s ease;
   }
-  
-  .link-hover:hover {
+
+  &:hover {
     color: var(--secondary-color);
   }
-  
-  .link-hover:focus {
+
+  &:focus {
     color: var(--secondary-color);
   }
-  
-  .link-hover:hover::after {
+
+  &:hover::after {
     width: 100%;
   }
 }
 
 /*  End Navbar-Hover  */
 
-
-
 /* Start Titles  */
-@layer components {
-  .title::before {
+
+@utility title {
+  &::before {
     content: '';
     position: absolute;
     left: -110px;
@@ -73,7 +79,7 @@
     height: 2px;
   }
 
-  .title::after {
+  &::after {
     content: '';
     position: absolute;
     right: -110px;
@@ -84,43 +90,23 @@
   }
 }
 
-@media screen and (max-width: 668px) {
-  .title::before {
-    content: '';
-    left: -80px;
-    width: 70px;
-  }
+@utility btn-cv {
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+  border: 2px solid var(--secondary-color);
+  transition: all ease-in-out 0.5s;
+  -webkit-transition: all ease-in-out 0.5s;
+  -moz-transition: all ease-in-out 0.5s;
+  -ms-transition: all ease-in-out 0.5s;
+  -o-transition: all ease-in-out 0.5s;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
 
-  .title::after {
-    content: '';
-    right: -80px;
-    width: 70px;
-  }
-
-}
-
-/* End Titles  */
-
-/* Start Btn CV */
-@layer components {
-  .btn-cv {
-    position: relative;
-    background: transparent;
-    overflow: hidden;
-    border: 2px solid var(--secondary-color);
-    transition: all ease-in-out 0.5s;
-    -webkit-transition: all ease-in-out 0.5s;
-    -moz-transition: all ease-in-out 0.5s;
-    -ms-transition: all ease-in-out 0.5s;
-    -o-transition: all ease-in-out 0.5s;
-    border-radius: 5px;
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    -ms-border-radius: 5px;
-    -o-border-radius: 5px;
-}
-
-  .btn-cv::before {
+  &::before {
     content: '';
     width: 0;
     height: 500%;
@@ -140,27 +126,24 @@
     -moz-transition: all ease-in-out 0.3s;
     -ms-transition: all ease-in-out 0.3s;
     -o-transition: all ease-in-out 0.3s;
-}
-  .btn-cv:hover::before {
+  }
+  &:hover::before {
     width: 125%;
   }
-  .btn-cv:hover{
+  &:hover {
     color: white;
   }
 }
 
 /* End Btn CV */
 
-
 /* Start Socials-Hover  */
 
-@layer components {
+@utility socials {
   @media screen and (min-width: 768px) {
-    .socials {
-      position: relative;
-    }
+    position: relative;
 
-    .socials a {
+    & a {
       opacity: 0;
       width: max-content;
       visibility: hidden;
@@ -180,7 +163,7 @@
       -o-transform: translateX(-50%);
     }
 
-    .socials:hover a {
+    &:hover a {
       opacity: 1;
       top: -50px;
       visibility: visible;
@@ -190,6 +173,44 @@
 }
 
 /* End   Socials-Hover  */
+
+@layer utilities {
+  :root {
+    --primary-color: #050b20;
+    --secondary-color: #00c7c0;
+    --tertiary-color: #ebeeff;
+    --gradient-color: linear-gradient(
+      180deg,
+      rgba(7, 15, 43, 0) 0%,
+      #00c7c0 350%
+    );
+    --gradient-color1: linear-gradient(
+      180deg,
+      rgba(0, 199, 192, 0) 0%,
+      #006763 120%
+    );
+  }
+}
+
+@layer utilities {
+  @media screen and (max-width: 668px) {
+    .title::before {
+      content: '';
+      left: -80px;
+      width: 70px;
+    }
+
+    .title::after {
+      content: '';
+      right: -80px;
+      width: 70px;
+    }
+  }
+
+  /* End Titles  */
+
+  /* Start Btn CV */
+}
 
 
 
